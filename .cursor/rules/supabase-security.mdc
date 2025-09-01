@@ -1,0 +1,12 @@
+---
+description: Supabase 客户端初始化与安全约束
+globs: lib/supabase/*.ts
+---
+# Supabase 初始化与安全
+
+- 浏览器端仅使用 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_OR_ANON_KEY` 与 `NEXT_PUBLIC_SUPABASE_URL`。
+- 服务端 SSR 使用 cookie 绑定的 `createServerClient`，参考 [lib/supabase/server.ts](mdc:lib/supabase/server.ts)。
+- 管理操作仅可使用 `service_role`：通过 `SUPABASE_SERVICE_KEY` 创建，参考 [lib/supabase/admin.ts](mdc:lib/supabase/admin.ts)。严禁在浏览器端引入。
+- 所有客户端创建时必须校验关键环境变量缺失并抛错。
+- 中间件更新会话逻辑参考 [lib/supabase/middleware.ts](mdc:lib/supabase/middleware.ts)，避免在创建与 `auth.getClaims()` 之间插入逻辑。
+

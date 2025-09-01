@@ -1,0 +1,20 @@
+---
+alwaysApply: true
+---
+# 项目规则与知识库
+
+- 始终将 `cursor_project_rules` 视为项目知识库的权威来源。若存在，该目录中的规则优先于其它来源。
+- 功能开发请遵循并更新 [implementation-plan.mdc](mdc:implementation-plan.mdc)。每完成一步，追加 “Done” 与两行说明。
+- 遵循现有项目结构与文件位置，不在未知上下文外随意新增目录或重构。
+- 重要参考文件：
+  - Supabase 客户端（浏览器端）: [lib/supabase/client.ts](mdc:lib/supabase/client.ts)
+  - Supabase 客户端（服务端 SSR）: [lib/supabase/server.ts](mdc:lib/supabase/server.ts)
+  - Supabase 管理端（service_role）: [lib/supabase/admin.ts](mdc:lib/supabase/admin.ts)
+  - 中间件: [lib/supabase/middleware.ts](mdc:lib/supabase/middleware.ts)
+
+## 约束
+
+- 不移除无关功能；保持对现有结构的兼容与尊重。
+- 变更采用按文件的最小化编辑原则，集中在必要处。
+- 优先保证安全性、性能与可维护性。
+
